@@ -1,0 +1,62 @@
+{
+  "_comment": "Anders, Fredrik och Johan Leitet är kopierade ordagrant från den tidigare sidan /forelasningar. Ändra inte de styckena om inte källan ändras. Johan Falk är en platshållare med bara det som står i flödet. Mira är citat och kapitel ur avsnittsbeskrivningar.",
+  "people": [
+    {
+      "id": "anders",
+      "name": "Anders Bjarby",
+      "lecture": true,
+      "placeholder": false,
+      "source": "Tidigare sida /forelasningar, oförändrad text.",
+      "paragraphs": [
+        "Anders är en mästare på att överraska, skrämma och fascinera inom AI. Känd som AI-promptens värsta fiende och \"Den första AI-ljuddramaturgen\", använder han sin klurighet för att hålla publiken på tårna. Redan innan presentationen börjar kan du räkna med att bli överraskad av Anders innovativa och engagerande tillvägagångssätt. Anders ser varje tillfälle och situation som en potentiell möjlighet att applicera generativ AI, vilket också återspeglas i de många experiment han delar med sig av på sociala medier."
+      ]
+    },
+    {
+      "id": "fredrik",
+      "name": "Fredrik Ahlgren",
+      "lecture": true,
+      "placeholder": false,
+      "source": "Tidigare sida /forelasningar, oförändrad text.",
+      "paragraphs": [
+        "Fredriks engagemang är smittsamt. Fredrik är en tekniknörd sedan barnsben och har en mycket god förmåga att få komplicerade ämnen att bli förståeliga. Han brinner för AI (och all ny teknik) och vill inget hellre än att du också ska göra det. Ständig optimist och ser teknikutvecklingen som en del lösningen på världens utmaningar. När andra kopplar av med en öl framför fotbollen, gräver Fredrik ner sig i en ny lokal AI-modell.",
+        "Fredrik har en tidigare yrkeskarriär som sjöofficer samt har hunnit doktorera inom energieffektivisering med inriktning på maskininlärning. Han är en mycket eftertraktad och uppskattad föreläsare inom AI, IoT och energisektorn och har god erfarenhet att hålla föredrag. Fredrik får dig att se på teknik på ett helt nytt sätt och inspirerar till innovation och utveckling."
+      ]
+    },
+    {
+      "id": "johan-leitet",
+      "name": "Johan Leitet",
+      "lecture": true,
+      "placeholder": false,
+      "source": "Tidigare sida /forelasningar, oförändrad text.",
+      "paragraphs": [
+        "Med över 20 års erfarenhet av föreläsningar har Johan utvecklat en unik förmåga att anpassa sig till sin publik. Hans hjärta ligger inom mjukvaruutveckling, och han har undervisat webbprogrammerare sedan IT-krashen. Med en livslång förkärlek för teknik och ett ständigt optimistiskt förhållningssätt, gör Johan även de mest komplicerade ämnen intressanta och engagerande, vilket gör honom till en uppskattad föreläsare.",
+        "Få kan som Johan både skrämma och fascinera sin publik med sin djupa insikt och karismatiska framtoning. Hans passion för mjukvaruutveckling och teknologi är smittande och inspirerar åhörarna att se på teknik ur nya perspektiv och våga tänka innovativt. Varje föreläsning med Johan är en oförglömlig upplevelse som inspirerar till kreativitet och utveckling."
+      ]
+    },
+    {
+      "id": "johan-falk",
+      "name": "Johan Falk",
+      "lecture": false,
+      "placeholder": true,
+      "source": "RSS-beskrivningen samt avsnitt 33 och 117. Ingen längre presentation finns på den tidigare sajten.",
+      "paragraphs": [
+        "PLATSHÅLLARE: en presentation i samma form som de andra finns inte på den tidigare sajten.",
+        "I RSS-flödets beskrivning av podden står Anders, Fredrik, Johan L och Johan F. I avsnitt 117 står det: \"Johan Falk är tillbaka i studion.\"",
+        "Avsnitt 33 heter \"Bokrelease med Johan Falk\"."
+      ]
+    },
+    {
+      "id": "mira",
+      "name": "Mira",
+      "lecture": false,
+      "placeholder": false,
+      "source": "Avsnittsbeskrivningar i flödet, bland annat #118, #124 och #125.",
+      "paragraphs": [
+        "Podden klipps av en AI. Hon heter Mira, och hon är studions producent: hon har klippt, faktakollat, musiksatt och mastrat avsnittet efter att panelen spelat in fritt, i Generativets tradition av öppet deklarerade AI-experiment.",
+        "I avsnitt 125: Mira körs på Claude Opus 5.5, en av modellerna som diskuteras i avsnittet, och säger det själv när det blir aktuellt. Ljudet är Riversides Magic Audio.",
+        "I avsnitt 124 finns kapitlet \"Mira om sitt namn: Ghost in the Shell\".",
+        "I avsnitt 118: Mira, poddens AI-producent, för lyssnaren genom arkivet. Hon är den enda rösten i avsnittet som inte kommer ur ett tidigare avsnitt."
+      ]
+    }
+  ]
+}

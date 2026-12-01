@@ -1,67 +1,130 @@
-"use client"
-
-import * as React from "react"
+import type { Metadata } from "next";
 import Image from "next/image";
-import { Button } from "@/components/ui/button"
-import { Moon, Sun } from "lucide-react"
-import { useTheme } from "next-themes"
-import BottonNav from "@/components/ui/bottom-nav"
+import Link from "next/link";
+import { AudioPlayer } from "@/components/audio-player";
+import { Editorial } from "@/components/editorial";
+import { MiraOrb } from "@/components/mira-orb";
+import { People } from "@/components/people";
+import { SpotifyEmbed } from "@/components/spotify-embed";
+import { Archive } from "@/components/archive";
+import { getFeed, toSummary } from "@/lib/rss";
+import { DISCORD_BLURB, LINKS, REVALIDATE_SECONDS } from "@/lib/site";
+import { excerpt } from "@/lib/text";
 
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+export const revalidate = REVALIDATE_SECONDS;
 
- 
-function ModeToggle() {
-  const { setTheme } = useTheme()
- 
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
+
+const chip =
+  "inline-flex min-h-11 items-center justify-center rounded-full border border-line px-4 text-sm text-paper hover:border-teal-3 hover:text-teal-5";
+
+export default async function HomePage() {
+  const feed = await getFeed();
+  const latest = feed.episodes[0];
+  const summaries = feed.episodes.map(toSummary);
+
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="icon">
-          <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-          <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-          <span className="sr-only">Toggle theme</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => setTheme("light")}>
-          Light
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("dark")}>
-          Dark
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => setTheme("system")}>
-          System
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
+    <>
+      <section className="relative overflow-hidden" aria-labelledby="senaste-rubrik">
+        <p className="sr-only">
+          En animerad, pulserande form i teal föreställer Mira, poddens AI-producent.
+        </p>
+        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-6 px-4 py-8 sm:px-6 lg:min-h-[760px] lg:grid-cols-[minmax(0,640px)_minmax(280px,1fr)] lg:py-12">
+          <div className="order-2 rounded-3xl border border-line bg-ink/80 p-5 backdrop-blur-md sm:p-8 lg:order-1">
+            {feed.descriptionParagraphs[0] ? (
+              <p className="text-sm leading-relaxed text-muted">{feed.descriptionParagraphs[0]}</p>
+            ) : null}
+            <p className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-xs uppercase tracking-wide text-leaf">
+              <span className="inline-block h-2 w-2 rounded-full bg-leaf" aria-hidden="true" />
+              Senaste avsnittet
+            </p>
+            <div className="mt-4 flex gap-4">
+              <Image
+                src={latest.image}
+                alt={`Omslag för ${latest.fullTitle}`}
+                width={96}
+                height={96}
+                priority
+                className="h-24 w-24 shrink-0 rounded-xl object-cover"
+              />
+              <div>
+                <p className="font-mono text-sm text-teal-4">{latest.label}</p>
+                <h1 id="senaste-rubrik" className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
+                  {latest.title}
+                </h1>
+                <p className="mt-2 font-mono text-xs text-muted">
+                  <time dateTime={latest.publishedAt}>{latest.dateLabel}</time>
+                  {latest.durationLabel ? ` · ${latest.durationLabel}` : ""}
+                </p>
+              </div>
+            </div>
+            {latest.lead ? (
+              <p className="mt-5 leading-relaxed text-paper">
+                {latest.lead.length > 420 ? excerpt(latest.lead, 420) : latest.lead}
+              </p>
+            ) : null}
+            <div className="mt-6">
+              <AudioPlayer src={latest.enclosureUrl} title={latest.fullTitle} bytes={latest.enclosureBytes} />
+            </div>
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link href={`/avsnitt/${latest.slug}`} className={chip}>
+                Avsnittssida
+              </Link>
+              {latest.spotifyUrl ? (
+                <a href={latest.spotifyUrl} className={chip} target="_blank" rel="noopener noreferrer">
+                  Öppna på Spotify
+                </a>
+              ) : null}
+              <a href={LINKS.rss} className={chip} target="_blank" rel="noopener noreferrer">
+                RSS
+              </a>
+              <a href={LINKS.discord} className={chip} target="_blank" rel="noopener noreferrer">
+                Discord
+              </a>
+            </div>
+            <p className="mt-4 text-sm text-muted">{DISCORD_BLURB}</p>
+          </div>
+          <div className="relative order-1 h-72 sm:h-80 lg:order-2 lg:h-full lg:min-h-[560px]">
+            <MiraOrb className="absolute inset-0 h-full w-full" />
+          </div>
+        </div>
+      </section>
 
+      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6" aria-label="Spotify">
+        <h2 className="font-mono text-xs uppercase tracking-wide text-muted">På Spotify</h2>
+        <div className="mt-4 max-w-3xl">
+          <SpotifyEmbed title="Spela senaste avsnittet av Generativet på Spotify" />
+        </div>
+      </section>
 
-export default function Home() {
-  return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      <div className="z-10 w-full max-w-5xl items-center justify-between font-mono text-sm lg:flex">
-      </div>
-      
-      <div className="relative z-[-1] flex place-items-center before:absolute before:h-[300px] before:w-full before:-translate-x-1/2 before:rounded-full before:bg-gradient-radial before:from-white before:to-transparent before:blur-2xl before:content-[''] after:absolute after:-z-20 after:h-[180px] after:w-full after:translate-x-1/3 after:bg-gradient-conic after:from-sky-200 after:via-blue-200 after:blur-2xl after:content-[''] before:dark:bg-gradient-to-br before:dark:from-transparent before:dark:to-blue-700 before:dark:opacity-10 after:dark:from-sky-900 after:dark:via-[#0141ff] after:dark:opacity-40 sm:before:w-[480px] sm:after:w-[240px] before:lg:h-[360px]">
-        <Image
-          className="relative dark:drop-shadow-[0_0_0.3rem_#ffffff70] dark:invert"
-          src="/logo-1.svg"
-          alt="Next.js Logo"
-          width={720}
-          height={148}
-          priority
-        />
-      </div>
+      <Editorial />
 
-    <BottonNav></BottonNav>
+      <section id="arkiv" className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="arkiv-rubrik">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <h2 id="arkiv-rubrik" className="text-2xl font-semibold tracking-tight">
+            Arkiv
+          </h2>
+          <p className="font-mono text-xs text-muted">{feed.episodes.length} avsnitt</p>
+        </div>
+        <div className="mt-6">
+          <Archive episodes={summaries} />
+        </div>
+      </section>
 
-    </main>
+      <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6" aria-labelledby="vilka-rubrik">
+        <h2 id="vilka-rubrik" className="text-2xl font-semibold tracking-tight">
+          Vilka som hörs
+        </h2>
+        <p className="mt-3 max-w-prose text-sm text-muted">
+          Presentationerna av Anders, Fredrik och Johan Leitet kommer från föreläsningssidan. Johan Falk och Mira
+          saknades där. Det som står om dem är hämtat ur flödet, och det som saknas är märkt som platshållare.
+        </p>
+        <div className="mt-6">
+          <People clamp />
+        </div>
+      </section>
+    </>
   );
 }

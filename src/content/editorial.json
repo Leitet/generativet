@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "_comment": "Höjdpunkter, på gång och sedan sist. Se README. Tomma listor visas inte. placeholder true ger en synlig platshållarmarkering. href kan vara en intern sökväg eller en http(s)-länk.",
+  "highlights": [],
+  "upcoming": [
+    {
+      "placeholder": true,
+      "title": "PLATSHÅLLARE",
+      "text": "Inget kommande ämne står i flödet eller på den tidigare sajten. Byt ut den här posten, eller ta bort den, när det finns något att säga."
+    }
+  ],
+  "sinceLast": [
+    {
+      "placeholder": true,
+      "title": "PLATSHÅLLARE",
+      "text": "Här kan en bot eller en människa skriva vad som hänt sedan senaste avsnittet. Inget sådant är publicerat på den tidigare sajten."
+    }
+  ]
+}
