@@ -1,79 +1,74 @@
-import * as React from "react"
-import Image from "next/image";
-import { Button } from "@/components/ui/button"
-import { Moon, Sun, AudioLines, ChevronsDownUp } from "lucide-react"
-import { useTheme } from "next-themes"
-import Link from 'next/link';
-import TopLogo from "@/components/ui/top-logo";
-import BottonNav from "@/components/ui/bottom-nav";
-import { Header1 } from "@/components/ui/headers";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { People } from "@/components/people";
+import { SpotifyEmbed } from "@/components/spotify-embed";
+import { getFeed } from "@/lib/rss";
+import { LINKS, PODCAST_LINES, REVALIDATE_SECONDS } from "@/lib/site";
+import { metaDescription, stripHtml } from "@/lib/text";
 
-import {
-  Drawer,
-  DrawerClose,
-  DrawerContent,
-  DrawerDescription,
-  DrawerFooter,
-  DrawerHeader,
-  DrawerTitle,
-  DrawerTrigger,
-} from "@/components/ui/drawer"
+export const revalidate = REVALIDATE_SECONDS;
 
-export default function Podcast() {
+export async function generateMetadata(): Promise<Metadata> {
+  const feed = await getFeed();
+  return {
+    title: "Podcast",
+    description: metaDescription(stripHtml(feed.description)),
+    alternates: { canonical: "/podcast" },
+  };
+}
+
+export default async function PodcastPage() {
+  const feed = await getFeed();
+  const latest = feed.episodes[0];
+
   return (
-    <main className="flex min-h-screen flex-col items-center justify-between p-24">
-      
-      <TopLogo></TopLogo>
-      
-
-      <Header1>
-        Podcast
-      </Header1>
-
-
-      <div className="mb-3 grid font-thin items-center text-center justify-center justify-items-center text-2xl lg:mb-0 lg:w-full lg:max-w-5xl lg:grid-cols-2 lg:text-left">
-      <Image
-          className="dark:drop-shadow-[0_0_0.5rem_#ffffff70] mt-10 mb-5"
+    <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6">
+      <div className="grid items-center gap-8 lg:grid-cols-[280px_minmax(0,1fr)]">
+        {/* The gif is the existing podcast mark. unoptimized keeps the animation. */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
           src="/generativet-podcast.gif"
           alt="Generativet podcast"
-          width={360}
-          height={74}
-          priority
+          width={600}
+          height={600}
+          className="w-full max-w-xs rounded-2xl border border-line"
         />
-        <div className="mb-10 leading-9 [&:not(:first-child)]:mt-6">
-        <p >
-          Podcasten är hjärtat i Generativet. Detta är podcasten där Anders, Fredrik och Johan med en icke specificerad regelbundenhet dyker ner i världen av generativ AI. I varje avsnitt spekulerar och diskuterar vi kring de senaste trenderna, teorierna och applikationerna av artificiell intelligens. 
-        </p>
-        <p className="mt-3">
-          Vi utforskar etiska dilemman, de tekniska underverken och de oväntade effekterna AI har på vårt samhälle. Oavsett om du är en AI-expert eller bara nyfiken på vad framtidens teknologi har att erbjuda, har Generativet något för dig. 
-        </p>
-        <p className="mt-3">  
-          Lyssna på oss där poddar finns!
-        </p>
+        <div>
+          <h1 className="text-4xl font-semibold tracking-tight">Podcast</h1>
+          <div className="mt-4 max-w-prose space-y-3 text-lg leading-relaxed text-muted">
+            <p>{PODCAST_LINES[0]}</p>
+            {feed.descriptionParagraphs.map((paragraph) => (
+              <p key={paragraph.slice(0, 40)}>{paragraph}</p>
+            ))}
+            <p>{PODCAST_LINES[1]}</p>
+          </div>
         </div>
-        
       </div>
-      
-      <Drawer>
-          <DrawerTrigger asChild>
-            <div><Button><AudioLines className="mr-2 h-4 w-4" /> Lyssna på senaste avsnittet av Generativet</Button></div>
-          </DrawerTrigger>
-          <DrawerContent>
-            <DrawerHeader>
-              <DrawerTitle>Lyssna på senaste avsnittet av Generativet</DrawerTitle>
-              <DrawerDescription>Du kan givetvis lyssna på Generativet i din favoritpodspelare.</DrawerDescription>
-            </DrawerHeader>
-            <DrawerFooter>
-            <iframe src="https://open.spotify.com/embed/show/2Z8MqCcQnZbmZ3hnhUjNHj?utm_source=generator&theme=0" width="100%" height="232" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
 
-              <DrawerClose>
-                <Button><ChevronsDownUp className="mr-2 h-4 w-4" />Stäng webbspelaren</Button>
-              </DrawerClose>
-            </DrawerFooter>
-          </DrawerContent>
-        </Drawer>
+      <div className="mt-10 flex flex-wrap gap-4 text-sm">
+        <Link href={`/avsnitt/${latest.slug}`} className="text-teal-5 hover:underline">
+          Senaste: {latest.label} {latest.title}
+        </Link>
+        <Link href="/avsnitt" className="text-teal-5 hover:underline">
+          Hela arkivet
+        </Link>
+        <a href={LINKS.rss} className="text-teal-5 hover:underline" target="_blank" rel="noopener noreferrer">
+          RSS
+        </a>
+      </div>
 
-        <BottonNav></BottonNav>
-    </main>
+      <div className="mt-8 max-w-3xl">
+        <SpotifyEmbed />
+      </div>
+
+      <section className="mt-14" aria-labelledby="podden-vilka">
+        <h2 id="podden-vilka" className="text-2xl font-semibold tracking-tight">
+          Vilka som hörs
+        </h2>
+        <div className="mt-6">
+          <People />
+        </div>
+      </section>
+    </div>
   );
 }

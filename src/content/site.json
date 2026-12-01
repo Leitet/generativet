@@ -1,0 +1,19 @@
+{
+  "name": "Generativet",
+  "url": "https://www.generativet.se",
+  "rss": "https://anchor.fm/s/d7cf21a0/podcast/rss",
+  "revalidateSeconds": 3600,
+  "spotifyShowId": "2Z8MqCcQnZbmZ3hnhUjNHj",
+  "links": {
+    "spotify": "https://open.spotify.com/show/2Z8MqCcQnZbmZ3hnhUjNHj",
+    "discord": "https://discord.gg/4F7hUtbfdm",
+    "shop": "https://generativet.myspreadshop.se/",
+    "stormblad": "https://stormblad.se",
+    "rss": "https://anchor.fm/s/d7cf21a0/podcast/rss"
+  },
+  "discordBlurb": "I vår Discord diskuteras allt som rör generativ AI",
+  "podcastLines": [
+    "Podcasten är hjärtat i Generativet.",
+    "Lyssna på oss där poddar finns!"
+  ]
+}
